@@ -12,8 +12,6 @@ We have changed the authentication methods to be easier to understand and to inc
 ### Basic Auth
 
 ```swift
-let networking = Networking(baseURL: baseURL)
-
 // Before
 networking.authenticate(username: "user", password: "passwd")
 
@@ -24,7 +22,6 @@ networking.setAuthorizationHeader(username: "user", password: "passwd")
 ### Bearer Token
 
 ```swift
-let networking = Networking(baseURL: baseURL)
 // Before
 networking.authenticate(token: "hi-mom")
 
@@ -35,8 +32,6 @@ networking.setAuthorizationHeader(token: "hi-mom")
 ### Custom Authorization Header
 
 ```swift
-let networking = Networking(baseURL: baseURL)
-
 // Before
 networking.authenticate(headerValue: "hi-mom")
 
@@ -45,8 +40,6 @@ networking.setAuthorizationHeader(headerValue: "hi-mom")
 ```
 
 ```swift
-let networking = Networking(baseURL: baseURL)
-
 // Before
 networking.authenticate(headerKey: "Anonymous-Token", headerValue: "hi-mom")
 
