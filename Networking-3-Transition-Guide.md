@@ -11,59 +11,46 @@ We have changed the authentication methods to be easier to understand and to inc
 
 ### Basic Auth
 
-#### Before
-
 ```swift
 let networking = Networking(baseURL: baseURL)
+
+// Before
 networking.authenticate(username: "user", password: "passwd")
-```
 
-#### After
-
-```swift
-let networking = Networking(baseURL: baseURL)
+// After
 networking.setAuthorizationHeader(username: "user", password: "passwd")
 ```
 
 ### Bearer Token
 
-#### Before
-
 ```swift
 let networking = Networking(baseURL: baseURL)
+// Before
 networking.authenticate(token: "hi-mom")
-```
 
-#### After
-
-```swift
-let networking = Networking(baseURL: baseURL)
+// After
 networking.setAuthorizationHeader(token: "hi-mom")
 ```
 
 ### Custom Authorization Header
 
-#### Before
-
 ```swift
 let networking = Networking(baseURL: baseURL)
+
+// Before
 networking.authenticate(headerValue: "hi-mom")
-```
 
-```swift
-let networking = Networking(baseURL: baseURL)
-networking.authenticate(headerKey: "Anonymous-Token", headerValue: "hi-mom")
-```
-
-#### After
-
-```swift
-let networking = Networking(baseURL: baseURL)
+// After
 networking.setAuthorizationHeader(headerValue: "hi-mom")
 ```
 
 ```swift
 let networking = Networking(baseURL: baseURL)
+
+// Before
+networking.authenticate(headerKey: "Anonymous-Token", headerValue: "hi-mom")
+
+// After
 networking.setAuthorizationHeader(headerKey: "Anonymous-Token", headerValue: "hi-mom")
 ```
 
@@ -71,18 +58,14 @@ networking.setAuthorizationHeader(headerKey: "Anonymous-Token", headerValue: "hi
 
 The Swift API naming guidelines state that the methods should be lowercase.
 
-#### Before
-
 ```swift
+// Before
 networking.GET(...) { ...
 networking.POST(...) { ..
 networking.PUT(...) { ...
 networking.DELETE(...) { ...
-```
 
-##### After
-
-```swift
+// After
 networking.get(...) { ...
 networking.post(...) { ..
 networking.put(...) { ...
@@ -96,49 +79,64 @@ A few methods that were asynchronous, weren't really meant to be async, having t
 #### Before
 
 ```swift
+// Before
 networking.imageFromCache("/imagepath") { image in
+    //...
 }
 
-networking.dataFromCache("/videopath") { data in
-}
-```
-
-```swift
-networking.cancelAllRequests {
-    // Finished cancelling all requests
-}
-
-networking.cancelGET("/get") {
-    // Finished cancelling GET "/get"  requests
-}
-
-networking.cancelPOST("/post") {
-    // Finished cancelling GET "/post"  requests
-}
-
-networking.cancelPUT("/put") {
-    // Finished cancelling PUT "/put"  requests
-}
-
-networking.cancelDELETE("/delete") {
-    // Finished cancelling DELETE "/delete"  requests
-}
-```
-
-#### After
-
-```swift
+// After
 let image = networking.imageFromCache()
+```
 
+```swift
+// Before
+networking.dataFromCache("/videopath") { data in 
+    //...
+}
+
+// After
 let data = networking.dataFromCache("/videopath")
 ```
 
 ```swift
+// Before
+networking.cancelAllRequests {
+    // Finished cancelling all requests
+}
+
+// After
 networking.cancelAllRequests()
 
+// Before
+networking.cancelGET("/get") {
+    // Finished cancelling GET "/get"  requests
+}
+
+// After
 networking.cancelGET("/get")
+
+// Before
+networking.cancelPOST("/post") {
+    // Finished cancelling GET "/post"  requests
+}
+
+// After
 networking.cancelPOST("/post")
+
+// Before
+networking.cancelPUT("/put") {
+    // Finished cancelling PUT "/put"  requests
+}
+
+// After
 networking.cancelPUT("/put")
+
+// Before
+networking.cancelDELETE("/delete") {
+    // Finished cancelling DELETE "/delete"  requests
+}
+
+// After
 networking.cancelDELETE("/delete")
 ```
 
