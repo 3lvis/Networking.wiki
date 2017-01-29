@@ -12,38 +12,38 @@ We have changed the authentication methods to be easier to understand and to inc
 ### Basic Auth
 
 ```swift
-// Before
+// Networking 2
 networking.authenticate(username: "user", password: "passwd")
 
-// After
+// Networking 3
 networking.setAuthorizationHeader(username: "user", password: "passwd")
 ```
 
 ### Bearer Token
 
 ```swift
-// Before
+// Networking 2
 networking.authenticate(token: "hi-mom")
 
-// After
+// Networking 3
 networking.setAuthorizationHeader(token: "hi-mom")
 ```
 
 ### Custom Authorization Header
 
 ```swift
-// Before
+// Networking 2
 networking.authenticate(headerValue: "hi-mom")
 
-// After
+// Networking 3
 networking.setAuthorizationHeader(headerValue: "hi-mom")
 ```
 
 ```swift
-// Before
+// Networking 2
 networking.authenticate(headerKey: "Anonymous-Token", headerValue: "hi-mom")
 
-// After
+// Networking 3
 networking.setAuthorizationHeader(headerKey: "Anonymous-Token", headerValue: "hi-mom")
 ```
 
@@ -52,13 +52,13 @@ networking.setAuthorizationHeader(headerKey: "Anonymous-Token", headerValue: "hi
 The Swift API naming guidelines state that the methods should be lowercase.
 
 ```swift
-// Before
+// Networking 2
 networking.GET(...) { ...
 networking.POST(...) { ..
 networking.PUT(...) { ...
 networking.DELETE(...) { ...
 
-// After
+// Networking 3
 networking.get(...) { ...
 networking.post(...) { ..
 networking.put(...) { ...
@@ -72,64 +72,64 @@ A few methods that were asynchronous, weren't really meant to be async, having t
 #### Before
 
 ```swift
-// Before
+// Networking 2
 networking.imageFromCache("/imagepath") { image in
     //...
 }
 
-// After
+// Networking 3
 let image = networking.imageFromCache()
 ```
 
 ```swift
-// Before
+// Networking 2
 networking.dataFromCache("/videopath") { data in 
     //...
 }
 
-// After
+// Networking 3
 let data = networking.dataFromCache("/videopath")
 ```
 
 ```swift
-// Before
+// Networking 2
 networking.cancelAllRequests {
     // Finished cancelling all requests
 }
 
-// After
+// Networking 3
 networking.cancelAllRequests()
 
-// Before
+// Networking 2
 networking.cancelGET("/get") {
     // Finished cancelling GET "/get"  requests
 }
 
-// After
+// Networking 3
 networking.cancelGET("/get")
 
-// Before
+// Networking 2
 networking.cancelPOST("/post") {
     // Finished cancelling GET "/post"  requests
 }
 
-// After
+// Networking 3
 networking.cancelPOST("/post")
 
-// Before
+// Networking 2
 networking.cancelPUT("/put") {
     // Finished cancelling PUT "/put"  requests
 }
 
-// After
+// Networking 3
 networking.cancelPUT("/put")
 
-// Before
+// Networking 2
 networking.cancelDELETE("/delete") {
     // Finished cancelling DELETE "/delete"  requests
 }
 
-// After
+// Networking 3
 networking.cancelDELETE("/delete")
 ```
 
@@ -138,7 +138,7 @@ networking.cancelDELETE("/delete")
 If you aren't familiar with the [Result](https://github.com/3lvis/Networking/blob/master/Sources/Result.swift) type, is what most networking libraries are using these days to deal with the awful amount of optional and unwrappings that we have to deal when doing networking. Before the [Result](https://github.com/3lvis/Networking/blob/master/Sources/Result.swift) type we had this problem:
 
 ```swift
-// The old day
+// Networking 2
 let networking = Networking(baseURL: "http://httpbin.org")
 networking.get("/get") { json, headers, error in // Both are optional
     if let error = error {
@@ -156,7 +156,7 @@ Now, we don't have to do it like that, leveraging in the Result type fixes this 
 Here's how to use it:
 
 ```swift
-// The best way
+// Networking 3
 let networking = Networking(baseURL: "http://fakerecipes.com")
 networking.get("/recipes") { result in
     switch result {
