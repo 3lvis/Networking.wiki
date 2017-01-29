@@ -172,7 +172,7 @@ networking.get("/recipes") { result in
         let json = response.dictionaryBody // BOOM, no optionals here [String: Any]
 
         // We want to know the headers of the failed response.
-        let headers = response.allHeaderFields // [String: Any]
+        let headers = response.headers // [String: Any]
 
         // And we can do whatever we do to handle the (non-optional) error
         let errorCode = error.code
