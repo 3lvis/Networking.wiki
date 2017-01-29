@@ -162,7 +162,7 @@ networking.get("/recipes") { result in
     switch result {
     case .success(let response):
         // We know we'll be receiving an array with the best recipes, so we can just do:
-        let recipes = json.array // BOOM, no optionals
+        let recipes = response.arrayBody // BOOM, no optionals
 
         // If we need headers or response status code we can use the HTTPURLResponse for this.
         let headers = response.allHeaderFields // [String: Any]
