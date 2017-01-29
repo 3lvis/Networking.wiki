@@ -167,15 +167,15 @@ networking.get("/recipes") { result in
         // If we need headers or response status code we can use the HTTPURLResponse for this.
         let headers = response.headers // [String: Any]
     case .failure(let error, let response):
+        // Non-optional error ✨
+        let errorCode = error.code
+
         // Our backend developer told us that they will send a json with some
         // additional information on why the request failed, this will be a dictionary.
         let json = response.dictionaryBody // BOOM, no optionals here [String: Any]
 
         // We want to know the headers of the failed response.
         let headers = response.headers // [String: Any]
-
-        // And we can do whatever we do to handle the (non-optional) error
-        let errorCode = error.code
     }
 }
 ```
