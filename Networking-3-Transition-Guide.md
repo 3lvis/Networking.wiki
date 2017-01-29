@@ -53,9 +53,79 @@ networking.authenticate(headerKey: "Anonymous-Token", headerValue: "hi-mom")
 #### Before
 
 ```swift
-networking.GET(...) { JSON, error in
+networking.GET(...) { ...
+networking.POST(...) { ..
+networking.PUT(...) { ...
+networking.DELETE(...) { ...
+```
+
+##### After
+
+```swift
+networking.get(...) { ...
+networking.post(...) { ..
+networking.put(...) { ...
+networking.delete(...) { ...
+```
 
 ## Synchronous methods
+
+#### Before
+
+```swift
+networking.imageFromCache("/imagepath") { image in
+}
+```
+
+```swift
+networking.dataFromCache("/videopath") { data in
+}
+```
+
+```swift
+networking.cancelAllRequests {
+    // Finished cancelling all requests
+}
+```
+
+```swift
+networking.cancelGET("/get") {
+    // Finished cancelling GET "/get"  requests
+}
+
+networking.cancelPOST("/post") {
+    // Finished cancelling GET "/post"  requests
+}
+
+networking.cancelPUT("/put") {
+    // Finished cancelling PUT "/put"  requests
+}
+
+networking.cancelDELETE("/delete") {
+    // Finished cancelling DELETE "/delete"  requests
+}
+```
+
+#### After
+
+```swift
+let image = networking.imageFromCache()
+```
+
+```swift
+let data = networking.dataFromCache("/videopath")
+```
+
+```swift
+networking.cancelAllRequests()
+```
+
+```swift
+networking.cancelGET("/get")
+networking.cancelPOST("/post")
+networking.cancelPUT("/put")
+networking.cancelDELETE("/delete")
+```
 
 ## The Result type
 
